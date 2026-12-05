@@ -146,6 +146,9 @@ ipch/
 *.vsp
 *.vspx
 *.sap
+*.diagsession
+*.dtp
+*.dmw
 
 # Visual Studio Trace Files
 *.e2e
