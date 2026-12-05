@@ -20,7 +20,6 @@ Global
 		{3BCDEB63-C212-4639-8342-A899D104580A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{3BCDEB63-C212-4639-8342-A899D104580A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3BCDEB63-C212-4639-8342-A899D104580A}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{3BCDEB63-C212-4639-8342-A899D104580A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

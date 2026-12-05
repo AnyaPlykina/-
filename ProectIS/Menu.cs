@@ -12,9 +12,6 @@ namespace ProectIS
         private Factory factory { get; set; }
         private List<ItemMenu> itemsMenu { get; set; }
 
-        private readonly string _inPath = "C:\\Users\\Родион\\-\\ProectIS\\laba2.txt";
-        private readonly string _outPath = "C:\\Users\\Родион\\-\\ProectIS\\output.txt";
-
         private bool isRunning = true;
 
         public Menu(Factory factory)
@@ -82,9 +79,16 @@ namespace ProectIS
 
         public void LoadFromFile()
         {
+            Console.Write("Введите путь к файлу: ");
+            string path = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(path))
+            {
+                Console.WriteLine("Путь не должен быть пустым");
+                return;
+            }
             try
             {
-                foreach (string line in File.ReadAllLines(_inPath))
+                foreach (string line in File.ReadAllLines(path))
                 {
                     var prop = factory.Splitting(line);
                     NormalizeFileProperties(prop);
@@ -141,11 +145,18 @@ namespace ProectIS
 
         public void SaveToFile()
         {
+            Console.Write("Введите путь к файлу: ");
+            string path = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(path))
+            {
+                Console.WriteLine("Путь не должен быть пустым");
+                return;
+            }
             try
             {
                 string text = "";
                 foreach (Sea sea1 in factory.seas) text += sea1.ToString() + "\n";
-                File.WriteAllText(_outPath, text);
+                File.WriteAllText(path, text);
                 AppLogger.Instance.Info("Сохранено.");
             }
             catch (Exception ex) { AppLogger.Instance.PError("Ошибка записи", ex); }
