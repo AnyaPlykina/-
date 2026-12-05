@@ -9,13 +9,13 @@ namespace ProectIS
     public class ItemMenu
     {
         public int Id {  get; set; }
+        public string Description { get; set; }
         public Action Function { get; set; }
-        public string Description {  get; set; }
-        public ItemMenu(int id, Action func, string description)
+        public ItemMenu(int id, string description, Action func)
         {
             Id = id;
-            Function = func;
             Description = description;
+            Function = func;
         }
     }
 }

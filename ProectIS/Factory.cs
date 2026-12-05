@@ -9,6 +9,7 @@ namespace ProectIS
 {
     public class Factory
     {
+        public List<Sea> seas = new List<Sea>();
         public Sea CreateSea(List<string> prop)
         {
             try
@@ -20,6 +21,20 @@ namespace ProectIS
             {
                 AppLogger.Instance.PError("Ошибка при создании объекта Sea", ex);
                 return null;
+            }
+        }
+
+        public void AddSea(Sea sea)
+        {
+            seas.Add(sea);
+        }
+        public void PrintAllSeas()
+        {
+            if (seas.Count == 0) Console.WriteLine("Список пуст.");
+            else
+            {
+                Console.WriteLine("\nВсе моря:");
+                foreach (Sea sea1 in seas) Console.WriteLine(sea1.ToString());
             }
         }
 

@@ -13,6 +13,12 @@ namespace ProectIS
     [ExcludeFromCodeCoverage]
     public class Program
     {
+        static void Main(string[] args)
+        {
+            Factory factory = new Factory();
+            new Menu(factory).Run();
+
+        }
         ////находит среднее число и выводит два числа близких к нему
         //static (int,int) Function(int[] mas)
         //{
@@ -153,199 +159,67 @@ namespace ProectIS
         //        return (ind1, ind2, sum);
         //    }
         //}
-        public static void Main(string[] args)
-        {
-            //int[] ints = { -1, -2, -3, -4, 5};
-            //Console.WriteLine(Func(ints));
-            List<Sea> seas = new List<Sea>();
-            Factory factory = new Factory();
+        //static void Func()
+        //{
+        //string[] lines = File.ReadAllLines("C:\\Users\\Родион\\Desktop\\задание1.txt");
+        //Dictionary<string, List<string>> dict = new Dictionary<string, List<string>>();
+        //foreach (string line in lines)
+        //{
+        //    string newLine = line.Replace("->", "-");
+        //    string[] str = newLine.Split('-');
+        //    string mainVertex = str[0];
+        //    string vertex = str[1];
+        //    List<string> list = new List<string>();
+        //    list.Add(str[1]);
+        //    if (!dict.ContainsKey(mainVertex))
+        //    {
+        //        dict.Add(mainVertex, list);
+        //    }
+        //    else if (!dict[mainVertex].Contains(vertex))
+        //    {
+        //        dict[mainVertex].Add(vertex);
+        //    }
+        //}
 
-            string inputPath = @"C:\Users\Родион\-\ProectIS\laba2.txt";
-            string outputPath = @"C:\Users\Родион\-\ProectIS\output.txt";
-            while (true)
-            {
-                Console.WriteLine("1. Считать с файла.");
-                Console.WriteLine("2. Считать с консоли.");
-                Console.WriteLine("3. Показать список всех объектов.");
-                Console.WriteLine("4. Записать в файл.");
-                Console.WriteLine("5. Выход");
-                Console.WriteLine("\nВведите число:");
-                string input = Console.ReadLine();
-
-                switch (input)
-                {
-                    case "1":
-                        LoadFromFile(inputPath, seas, factory);
-                        break;
-
-                    case "2":
-                        LoadFromConsole(seas, factory);
-                        break;
-                    case "3":
-                        PrintAllSeas(seas);
-                        break;
-
-                    case "4":
-                        SaveToFile(outputPath, seas); break;
-
-                    case "5":
-                        return;
-
-                    default:
-                        Console.WriteLine("Некорректный ввод.");
-                        break;
-                }
-            }
-
-            //string[] lines = File.ReadAllLines("C:\\Users\\Родион\\Desktop\\задание1.txt");
-            //Dictionary<string, List<string>> dict = new Dictionary<string, List<string>>();
-            //foreach (string line in lines)
-            //{
-            //    string newLine = line.Replace("->", "-");
-            //    string[] str = newLine.Split('-');
-            //    string mainVertex = str[0];
-            //    string vertex = str[1];
-            //    List<string> list = new List<string>();
-            //    list.Add(str[1]);
-            //    if (!dict.ContainsKey(mainVertex))
-            //    {
-            //        dict.Add(mainVertex, list);
-            //    }
-            //    else if (!dict[mainVertex].Contains(vertex))
-            //    {
-            //        dict[mainVertex].Add(vertex);
-            //    }
-            //}
-
-            //foreach (string key in dict.Keys)
-            //{
-            //    Console.Write($"{key}: ");
-            //    foreach (string value in dict[key])
-            //    {
-            //        Console.Write(value + " ");
-            //    }
-            //    Console.WriteLine();
-            //}
+        //foreach (string key in dict.Keys)
+        //{
+        //    Console.Write($"{key}: ");
+        //    foreach (string value in dict[key])
+        //    {
+        //        Console.Write(value + " ");
+        //    }
+        //    Console.WriteLine();
+        //}
 
 
-            ////Menu();
-            ////int[] ints = { 1, 2, 3, 4, 5};
-            ////Console.WriteLine(Function(ints));
-            //string[] lines = File.ReadAllLines("C:\\Users\\Родион\\-\\ProectIS\\laba1.txt");
-            //int count = lines.Length;
-            //int len = lines[0].Length;
+        ////Menu();
+        ////int[] ints = { 1, 2, 3, 4, 5};
+        ////Console.WriteLine(Function(ints));
+        //string[] lines = File.ReadAllLines("C:\\Users\\Родион\\-\\ProectIS\\laba1.txt");
+        //int count = lines.Length;
+        //int len = lines[0].Length;
 
-            //string str = string.Join("", lines);
-            //char[] mas = str.ToCharArray();
+        //string str = string.Join("", lines);
+        //char[] mas = str.ToCharArray();
 
-            //char[,] matrix = new char[count, len];
+        //char[,] matrix = new char[count, len];
 
-            //for (int i = 0; i < count; i++)
-            //{
-            //    for (int j = 0; j < len; j++)
-            //    {
-            //        matrix[i, j] = mas[i * len + j];
-            //        Console.Write(mas[i * len + j]);
-            //    }
-            //    Console.WriteLine();
-            //}
+        //for (int i = 0; i < count; i++)
+        //{
+        //    for (int j = 0; j < len; j++)
+        //    {
+        //        matrix[i, j] = mas[i * len + j];
+        //        Console.Write(mas[i * len + j]);
+        //    }
+        //    Console.WriteLine();
+        //}
 
-            //int x = int.Parse(Console.ReadLine());
-            //int y = int.Parse(Console.ReadLine());
+        //int x = int.Parse(Console.ReadLine());
+        //int y = int.Parse(Console.ReadLine());
 
-            //Point point = new Point();
-            //point.x = x;
-            //point.y = y;
-            //point.symbol = matrix[x, y];
-        }
-        public static void LoadFromFile(string path, List<Sea> seas, Factory factory)
-        {
-            try
-            {
-                foreach (string line in File.ReadAllLines(path))
-                {
-                    var prop = factory.Splitting(line);
-                    NormalizeFileProperties(prop);
-                    AddSeaToList(factory.CreateSea(prop), seas);
-                }
-                AppLogger.Instance.Info("Загружено из файла.");
-            }
-            catch (Exception ex) { AppLogger.Instance.PError("Ошибка чтения", ex); }
-        }
-
-        public static void NormalizeFileProperties(List<string> prop)
-        {
-            if (prop.Count != 6) return;
-            prop.RemoveAt(1);
-            if (prop[4].ToLower() == "да") prop[4] = "true";
-            else if (prop[4].ToLower() == "нет") prop[4] = "false";
-        }
-
-        public static void LoadFromConsole(List<Sea> seas, Factory factory)
-        {
-            try
-            {
-                Console.WriteLine("\nВид (море, окраинное, внутреннее, межостровное):");
-                string type = Console.ReadLine().ToLower();
-
-                Console.WriteLine("Название, глубина, соленость (через пробел):");
-                var props = factory.Splitting(Console.ReadLine());
-                props.Insert(0, type);
-
-                RequestSpecificProperties(type, props);
-                AddSeaToList(factory.CreateSea(props), seas);
-            }
-            catch (Exception ex) { AppLogger.Instance.PError("Ошибка консоли", ex); }
-        }
-
-        public static void RequestSpecificProperties(string type, List<string> props)
-        {
-            if (type == "окраинное") props.Add(GetInput("Океан:"));
-            else if (type == "внутреннее") props.Add(GetBooleanInput("Высокая испаряемость (да/нет):"));
-            else if (type == "межостровное") props.Add(GetInput("Количество островов:"));
-        }
-
-        public static string GetInput(string message)
-        {
-            Console.WriteLine(message);
-            return Console.ReadLine();
-        }
-
-        public static string GetBooleanInput(string message)
-        {
-            string val = GetInput(message).ToLower();
-            return val == "да" ? "true" : "false";
-        }
-
-        public static void AddSeaToList(Sea sea, List<Sea> seas)
-        {
-            if (sea != null)
-            {
-                seas.Add(sea);
-                AppLogger.Instance.Info("Добавлено.");
-            }
-        }
-
-        public static void PrintAllSeas(List<Sea> seas)
-        {
-            if (seas.Count == 0) Console.WriteLine("Список пуст.");
-            else
-            {
-                Console.WriteLine("\nВсе моря:");
-                foreach (Sea sea1 in seas) Console.WriteLine(sea1.ToString());
-            }
-        }
-
-        public static void SaveToFile(string path, List<Sea> seas)
-        {
-            try
-            {
-                string text = "";
-                foreach (Sea sea1 in seas) text += sea1.ToString();
-                File.WriteAllText(path, text);
-                AppLogger.Instance.Info("Сохранено.");
-            }
-            catch (Exception ex) { AppLogger.Instance.PError("Ошибка записи", ex); }
-        }
+        //Point point = new Point();
+        //point.x = x;
+        //point.y = y;
+        //point.symbol = matrix[x, y];
     }
 }
