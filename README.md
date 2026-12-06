@@ -13,7 +13,7 @@
 
 1. Склонировать репозиторий:
    ```bash
-   git clone <ссылка-на-репозиторий>
+   git clone https://github.com/AnyaPlykina/-.git
    ```
 2. Открыть файл решения `ProectIS.sln` в Visual Studio.
 3. Запустить проект `ProectIS`.
