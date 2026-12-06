@@ -51,17 +51,15 @@ namespace ProectIS.Tests
         [Fact]
         public void Splitting_WithMultipleSpaces_ReturnsCleanList()
         {
-            var factory = new Factory();
-            var result = factory.Splitting("море   Черное  2210   18");
+            var result = Factory.Splitting("море   Черное  2210   18");
             Assert.Equal(new List<string> { "море", "Черное", "2210", "18" }, result);
         }
 
         [Fact]
         public void CreateSea_ValidMarginalSea_ReturnsMarginalSeaObject()
         {
-            var factory = new Factory();
             var props = new List<string> { "окраинное", "Баренцево", "600", "34.0", "Северный_Ледовитый" };
-            var sea = factory.CreateSea(props);
+            var sea = Factory.CreateSea(props);
             Assert.IsType<MarginalSea>(sea);
             Assert.Equal("Баренцево", sea.Name);
         }
@@ -69,9 +67,8 @@ namespace ProectIS.Tests
         [Fact]
         public void CreateSea_ValidInlandSea_ReturnsInlandSeaObject()
         {
-            var factory = new Factory();
             var props = new List<string> { "внутреннее", "Средиземное", "5121", "38.0", "true" };
-            var sea = factory.CreateSea(props);
+            var sea = Factory.CreateSea(props);
             Assert.IsType<InlandSea>(sea);
             Assert.Equal("Средиземное", sea.Name);
         }
@@ -79,9 +76,8 @@ namespace ProectIS.Tests
         [Fact]
         public void CreateSea_ValidInterIslandSea_ReturnsInterIslandSeaObject()
         {
-            var factory = new Factory();
             var props = new List<string> { "межостровное", "Яванское", "111", "32.0", "5" };
-            var sea = factory.CreateSea(props);
+            var sea = Factory.CreateSea(props);
             Assert.IsType<InterIslandSea>(sea);
             Assert.Equal(5, ((InterIslandSea)sea).SurroundingIslandsCount);
         }
@@ -89,9 +85,8 @@ namespace ProectIS.Tests
         [Fact]
         public void CreateSea_ValidBaseSea_ReturnsSeaObject()
         {
-            var factory = new Factory();
             var props = new List<string> { "море", "Черное", "2210", "18.0" };
-            var sea = factory.CreateSea(props);
+            var sea = Factory.CreateSea(props);
             Assert.IsType<Sea>(sea);
             Assert.Equal(2210, sea.Depth);
         }
@@ -99,18 +94,16 @@ namespace ProectIS.Tests
         [Fact]
         public void CreateSea_UnknownType_ReturnsNullAndLogsInfo()
         {
-            var factory = new Factory();
             var props = new List<string> { "озеро", "Байкал", "1642", "0" };
-            var sea = factory.CreateSea(props);
+            var sea = Factory.CreateSea(props);
             Assert.Null(sea);
         }
 
         [Fact]
         public void CreateSea_InvalidData_ReturnsNullAndLogsError()
         {
-            var factory = new Factory();
             var props = new List<string> { "море", "Черное", "abc", "18.0" };
-            var sea = factory.CreateSea(props);
+            var sea = Factory.CreateSea(props);
             Assert.Null(sea);
         }
 

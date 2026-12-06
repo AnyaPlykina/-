@@ -10,7 +10,7 @@ namespace ProectIS
     public class Factory
     {
         public List<Sea> seas = new List<Sea>();
-        public Sea CreateSea(List<string> prop)
+        public static Sea CreateSea(List<string> prop)
         {
             try
             {
@@ -38,7 +38,7 @@ namespace ProectIS
             }
         }
 
-        private Sea InstanciateSea(List<string> prop)
+        private static Sea InstanciateSea(List<string> prop)
         {
             double depth = double.Parse(prop[2], CultureInfo.InvariantCulture);
             double salinity = double.Parse(prop[3], CultureInfo.InvariantCulture);
@@ -54,13 +54,13 @@ namespace ProectIS
                     return null;
             }
         }
-        private void ValidateProperties(List<string> prop)
+        private static void ValidateProperties(List<string> prop)
         {
             if (prop == null || prop.Count < 4)
                 throw new ArgumentException("Недостаточно аргументов для создания моря.");
         }
 
-        public List<string> Splitting(string str)
+        public static List<string> Splitting(string str)
         {
             if (string.IsNullOrWhiteSpace(str)) return new List<string>();
             while (str.Contains("  "))

@@ -13,7 +13,7 @@ namespace ProectIS
     [ExcludeFromCodeCoverage]
     public class Program
     {
-        static void Main(string[] args)
+        static void Main()
         {
             Factory factory = new Factory();
             new Menu(factory).Run();
