@@ -94,9 +94,11 @@ namespace ProectIS
                     NormalizeFileProperties(prop);
                     Factory.AddSea(Factory.CreateSea(prop));
                 }
-                AppLogger.Instance.Info("Загружено из файла.");
             }
-            catch (Exception ex) { AppLogger.Instance.PError("Ошибка чтения", ex); }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.ToString());
+            }
         }
 
         public static void NormalizeFileProperties(List<string> prop)
@@ -121,7 +123,7 @@ namespace ProectIS
                 RequestSpecificProperties(type, props);
                 Factory.AddSea(Factory.CreateSea(props));
             }
-            catch (Exception ex) { AppLogger.Instance.PError("Ошибка консоли", ex); }
+            catch (Exception ex) { throw new Exception(ex.ToString()); }
         }
 
         public static void RequestSpecificProperties(string type, List<string> props)
@@ -157,9 +159,8 @@ namespace ProectIS
                 string text = "";
                 foreach (Sea sea1 in Factory.seas) text += sea1.ToString() + "\n";
                 File.WriteAllText(path, text);
-                AppLogger.Instance.Info("Сохранено.");
             }
-            catch (Exception ex) { AppLogger.Instance.PError("Ошибка записи", ex); }
+            catch (Exception ex) { throw new Exception(ex.ToString()); }
         }
         private void Stop()
         {

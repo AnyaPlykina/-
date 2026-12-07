@@ -107,13 +107,5 @@ namespace ProectIS.Tests
             Assert.Null(sea);
         }
 
-        [Fact]
-        public void Logger_Instance_ReturnsSameObject()
-        {
-            var logger1 = AppLogger.Instance;
-            var logger2 = AppLogger.Instance;
-            Assert.Same(logger1, logger2);
-        }
-
     }
 }

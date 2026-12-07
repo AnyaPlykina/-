@@ -12,7 +12,6 @@
 
 - C#
 - .NET Framework 4.8
-- Microsoft.Extensions.Logging
 - xUnit
 
 ## Использование
@@ -41,25 +40,25 @@
    ```
 2. Восстановить зависимости:
     ```
-    nuget restore ProectIS.slnx
+    dotnet restore ProectIS.sln
     ```
 3. Создать сборку:
     - В версии **Debug** (для разработки и отладки):
         ```
-        dotnet build -с Debug ProectIS.slnx --no-restore
+        dotnet build -с Debug ProectIS.sln --no-restore
         ```
     - В версии **Relase** (для готовой версии):
         ```
-        dotnet build -c Release ProectIS.slnx --no-restore
+        dotnet build -c Release ProectIS.sln --no-restore
         ```
 4. Запустить приложение:
     - В версии **Debug** (для разработки и отладки):
         ```
-        dotnet run -с Debug ProectIS.slnx --no-build
+        dotnet run -с Debug ProectIS.sln --no-build
         ```
     - В версии **Relase** (для готовой версии):
         ```
-        dotnet run -c Release ProectIS.slnx --no-build
+        dotnet run -c Release ProectIS.sln --no-build
         ```
 
 ## Тестирование
@@ -69,9 +68,14 @@
 1. Открыть **Обозреватель тестов** (`Тест -> Обозреватель тестов`)
 2. Нажать **Запустить все тесты**
 Для запуска тестов через командную строку:
-```
-dotnet test "ProectIS.Tests/ProectIS.Tests.csproj" -c Release --no-build
-```
+1. Создать сборку:
+    ```
+    dotnet build "ProectIS.Tests/ProectIS.Tests.csproj" -c Release
+    ```
+2. Выполнить тесты
+    ```
+    dotnet test "ProectIS.Tests/ProectIS.Tests.csproj" -c Release --no-build
+    ```
 
 ## Автор
 

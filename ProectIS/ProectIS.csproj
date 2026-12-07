@@ -57,7 +57,6 @@
     <Compile Include="Factory.cs" />
     <Compile Include="InlandSea.cs" />
     <Compile Include="InterIslandSea.cs" />
-    <Compile Include="AppLogger.cs" />
     <Compile Include="MarginalSea.cs" />
     <Compile Include="ItemMenu.cs" />
     <Compile Include="Menu.cs" />

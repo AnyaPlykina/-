@@ -17,9 +17,8 @@ namespace ProectIS
                 ValidateProperties(prop);
                 return InstanciateSea(prop);
             }
-            catch (Exception ex)
+            catch
             {
-                AppLogger.Instance.PError("Ошибка при создании объекта Sea", ex);
                 return null;
             }
         }
@@ -50,7 +49,6 @@ namespace ProectIS
                 case "межостровное": return new InterIslandSea(prop[1], depth, salinity, int.Parse(prop[4]));
                 case "море": return new Sea(prop[1], depth, salinity);
                 default:
-                    AppLogger.Instance.Info($"Неизвестный тип моря: {prop[0]}");
                     return null;
             }
         }
@@ -70,7 +68,7 @@ namespace ProectIS
             string[] prop = str.Trim().Split(' ');
             return prop.ToList();
         }
-        //1 положительное последнее отрицательное сумму между ними
+        //1 последнее отрицательное сумму между ними
         public static int CalcSum(List<int> list)
         {
             int ind1 = -1;
